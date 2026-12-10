@@ -1,0 +1,14 @@
+# Theme Park (Atari Jaguar, 1995) — Stock (1993) Optimized Patch Release (v2.0 4 MiB & v1.0 2 MiB)
+# Release Date: 2026-12-10
+#
+# Expected Input ROM (user-supplied, NOT included):
+#   11514e5b703d36329f2775b91afff139734aaeb3bab208613e4b250a7a8fa064  Theme Park (World).j64  (CRC32 47EBC158, 2097152 bytes)
+# Expected Output ROM — v2.0 (4 MiB Stock 1993 Edition, Recommended):
+#   43756a501a6199725563eb3313291dc79dc986d7449627394c96dca31f914915  Theme Park (4MB Opt v2.0).j64  (CRC32 709C556A, 4194304 bytes)
+# Expected Output ROM — v1.0 (2 MiB Stock 1993 Edition, Original Cart Size):
+#   fbfa723c501aaf5371cee6aa8e83728e5cb67a9c0d6761cc8d6e6163503ddc2a  Theme Park (Stock Opt v1.0 2MB).j64  (CRC32 FC578D77, 2097152 bytes)
+#
+# Release Files (SHA-256):
+d92cdfdda3c0d9262ccfb3b2c5a33fda2b14ae6f534b14f5e9512fbeb0d6bbe5  index.html
+ad1e2d7c90b42583f3f9f3fe46048e7be905063c9c54346142b3031c9258665b  theme_park_stock_opt_v1_2mb.bps
+55ad43a2bdcf8553b1fecfc19ea022559884865bcfe2b5580fc5b5c27c144bf3  README.txt

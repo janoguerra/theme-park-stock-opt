@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="1-click 100% local browser patcher for Theme Park (Atari Jaguar, Stock 1993) — choose v2.0 (4 MiB Uncompressed + Extras + 93C86 Auto-Save) or v1.0 (2 MiB Original Size).">
+<title>Theme Park (Atari Jaguar) — Stock (1993) Patcher (4 MiB v2.0 / 2 MiB v1.0)</title>
+<style>
+  :root {
+    color-scheme: light dark;
+
+    --bg-light: #f8fafc;
+    --bg-dark: #0b1120;
+    --surface-light: #ffffff;
+    --surface-dark: #111827;
+    --surface-alt-light: #f1f5f9;
+    --surface-alt-dark: #1e293b;
+    --text-light: #0f172a;
+    --text-dark: #f1f5f9;
+    --text-soft-light: #334155;
+    --text-soft-dark: #cbd5e1;
+    --muted-light: #475569;
+    --muted-dark: #94a3b8;
+    --border-light: #e2e8f0;
+    --border-dark: #1f2937;
+    --border-strong-light: #cbd5e1;
+    --border-strong-dark: #334155;
+    --accent-light: #15803d;
+    --accent-dark: #4ade80;
+    --accent-btn-light: #0f172a;
+    --accent-btn-dark: #f8fafc;
+    --accent-btn-text-light: #ffffff;
+    --accent-btn-text-dark: #0f172a;
+    --accent-btn-hover-light: #1e293b;
+    --accent-btn-hover-dark: #e2e8f0;
+    --ok-bg-light: #f0fdf4;
+    --ok-bg-dark: #052e16;
+    --ok-border-light: #86efac;
+    --ok-border-dark: #166534;
+    --ok-text-light: #14532d;
+    --ok-text-dark: #bbf7d0;
+    --err-bg-light: #fef2f2;
+    --err-bg-dark: #450a0a;
+    --err-border-light: #fca5a5;
+    --err-border-dark: #991b1b;
+    --err-text-light: #7f1d1d;
+    --err-text-dark: #fecaca;
+    --focus-light: #1d4ed8;
+    --focus-dark: #60a5fa;
+
+    --bg: var(--bg-light);
+    --surface: var(--surface-light);
+    --surface-alt: var(--surface-alt-light);
+    --text: var(--text-light);
+    --text-soft: var(--text-soft-light);
+    --muted: var(--muted-light);
+    --border: var(--border-light);
+    --border-strong: var(--border-strong-light);
+    --accent: var(--accent-light);
+    --accent-btn: var(--accent-btn-light);
+    --accent-btn-text: var(--accent-btn-text-light);
+    --accent-btn-hover: var(--accent-btn-hover-light);
+    --ok-bg: var(--ok-bg-light);
+    --ok-border: var(--ok-border-light);
+    --ok-text: var(--ok-text-light);
+    --err-bg: var(--err-bg-light);
+    --err-border: var(--err-border-light);
+    --err-text: var(--err-text-light);
+    --focus: var(--focus-light);
+
+    --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+    accent-color: var(--accent);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-alt: var(--surface-alt-dark);
+      --text: var(--text-dark);
+      --text-soft: var(--text-soft-dark);
+      --muted: var(--muted-dark);
+      --border: var(--border-dark);
+      --border-strong: var(--border-strong-dark);
+      --accent: var(--accent-dark);
+      --accent-btn: var(--accent-btn-dark);
+      --accent-btn-text: var(--accent-btn-text-dark);
+      --accent-btn-hover: var(--accent-btn-hover-dark);
+      --ok-bg: var(--ok-bg-dark);
+      --ok-border: var(--ok-border-dark);
+      --ok-text: var(--ok-text-dark);
+      --err-bg: var(--err-bg-dark);
+      --err-border: var(--err-border-dark);
+      --err-text: var(--err-text-dark);
+      --focus: var(--focus-dark);
+    }
+  }
+
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --bg: light-dark(var(--bg-light), var(--bg-dark));
+      --surface: light-dark(var(--surface-light), var(--surface-dark));
+      --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+      --text: light-dark(var(--text-light), var(--text-dark));
+      --text-soft: light-dark(var(--text-soft-light), var(--text-soft-dark));
+      --muted: light-dark(var(--muted-light), var(--muted-dark));
+      --border: light-dark(var(--border-light), var(--border-dark));
+      --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+      --accent: light-dark(var(--accent-light), var(--accent-dark));
+      --accent-btn: light-dark(var(--accent-btn-light), var(--accent-btn-dark));
+      --accent-btn-text: light-dark(var(--accent-btn-text-light), var(--accent-btn-text-dark));
+      --accent-btn-hover: light-dark(var(--accent-btn-hover-light), var(--accent-btn-hover-dark));
+      --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+      --ok-border: light-dark(var(--ok-border-light), var(--ok-border-dark));
+      --ok-text: light-dark(var(--ok-text-light), var(--ok-text-dark));
+      --err-bg: light-dark(var(--err-bg-light), var(--err-bg-dark));
+      --err-border: light-dark(var(--err-border-light), var(--err-border-dark));
+      --err-text: light-dark(var(--err-text-light), var(--err-text-dark));
+      --focus: light-dark(var(--focus-light), var(--focus-dark));
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .skip-link:focus-visible {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 100;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--accent-btn);
+    color: var(--accent-btn-text);
+    font: 600 13px var(--sans);
+    text-decoration: none;
+  }
+
+  .wrap {
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    min-height: 60px;
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-accent { color: var(--accent); }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pill-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface-alt);
+  }
+
+  .lang-btn {
+    min-inline-size: 42px;
+    min-block-size: 34px;
+    padding: 4px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--text-soft);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .lang-btn[aria-pressed="true"] {
+    background: var(--accent-btn);
+    color: var(--accent-btn-text);
+  }
+
+  main.wrap {
+    flex: 1;
+    padding-top: 34px;
+    padding-bottom: 48px;
+  }
+
+  .hero {
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 8px 0;
+  }
+
+  h1 {
+    margin: 0 0 12px 0;
+    font-size: clamp(24px, 4vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  h1:focus { outline: none; }
+
+  .lead {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 15.5px;
+    max-width: 70ch;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+  }
+
+  .section {
+    padding: 26px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section:last-child { border-bottom: 0; }
+
+  h2 {
+    font-family: var(--mono);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 14px 0;
+  }
+
+  .edition-fieldset {
+    border: 0;
+    margin: 0 0 20px 0;
+    padding: 0;
+  }
+
+  .edition-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 12px;
+  }
+
+  .edition-option {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 15px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--border-strong);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .edition-option:hover { border-color: var(--accent); }
+
+  .edition-option:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--surface-alt);
+  }
+
+  .edition-option:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .edition-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .edition-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .edition-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    border: 1px solid var(--ok-border);
+    color: var(--ok-text);
+    white-space: nowrap;
+  }
+
+  .edition-badge-muted {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--muted);
+  }
+
+  .edition-desc {
+    font-size: 13px;
+    color: var(--text-soft);
+  }
+
+  .dropzone {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 28px 20px;
+    text-align: center;
+    border: 2px dashed var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .dropzone:hover,
+  .dropzone.dragover {
+    border-color: var(--accent);
+    background: var(--surface-alt);
+  }
+
+  .dropzone:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .drop-title {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .drop-hint {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .status-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .status-ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+
+  .status-err {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: var(--err-text);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .primary-btn {
+    flex: 1 1 280px;
+    min-block-size: 48px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: var(--accent-btn);
+    color: var(--accent-btn-text);
+    font: 600 15px var(--sans);
+    cursor: pointer;
+    transition: background-color 0.15s, opacity 0.15s;
+  }
+
+  .primary-btn:hover:not(:disabled) { background: var(--accent-btn-hover); }
+  .primary-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .secondary-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 48px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text);
+    font: 600 13.5px var(--mono);
+    text-decoration: none;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+
+  .secondary-link:hover {
+    border-color: var(--accent);
+    background: var(--surface-alt);
+  }
+
+  .secondary-link[hidden] { display: none; }
+
+  :where(a:any-link, button, summary):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .card h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+  }
+
+  .card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--text-soft);
+    font-size: 13.5px;
+  }
+
+  .card li + li { margin-top: 5px; }
+
+  details {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    padding: 12px 16px;
+  }
+
+  details + details { margin-top: 10px; }
+
+  summary {
+    list-style: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    min-block-size: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::before {
+    content: "";
+    inline-size: 1em;
+    block-size: 1em;
+    flex-shrink: 0;
+    background-color: var(--muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 5.2a.9.9 0 0 1 1.27 0L8 8.73l3.53-3.53a.9.9 0 1 1 1.27 1.27l-4.17 4.17a.9.9 0 0 1-1.26 0L3.2 6.47a.9.9 0 0 1 0-1.27Z' fill='black'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 5.2a.9.9 0 0 1 1.27 0L8 8.73l3.53-3.53a.9.9 0 1 1 1.27 1.27l-4.17 4.17a.9.9 0 0 1-1.26 0L3.2 6.47a.9.9 0 0 1 0-1.27Z' fill='black'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+  }
+
+  details[open] > summary::before {
+    rotate: 0deg;
+    background-color: var(--accent);
+  }
+
+  .details-body {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--text-soft);
+  }
+
+  .details-body ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .details-body li + li { margin-top: 6px; }
+
+  .table-wrap { overflow-x: auto; }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  .data-table th,
+  .data-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .data-table th {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .data-table td {
+    font-family: var(--mono);
+    word-break: break-word;
+  }
+
+  .legal {
+    margin: 16px 0 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .pagefoot {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 20px 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .pagefoot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+
+  .foot-links {
+    display: inline-flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .foot-links a {
+    color: var(--text-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .foot-links a:hover { color: var(--accent); }
+
+  @media (pointer: coarse) {
+    .lang-btn { min-inline-size: 46px; min-block-size: 40px; }
+  }
+
+  @media (max-width: 560px) {
+    .pill-meta { display: none; }
+  }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link visually-hidden" id="skipLink">Skip to main content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <span class="brand">THEME PARK <span class="brand-accent">STOCK OPT</span> · ATARI JAGUAR</span>
+    <div class="topbar-right">
+      <span class="pill-meta" id="topMeta">Clean-Room · 100% local in browser</span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btnEn" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" id="btnEs" aria-pressed="false">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow" id="heroEyebrow">Atari Jaguar (1993 Stock) · Clean-Room Offline Patcher</p>
+    <h1 id="main-content" tabindex="-1">Theme Park — Stock (1993) Optimized Patcher</h1>
+    <p class="lead" id="heroLead">Dramatically boost full-park frame rate (+50–58% on MiSTer DE10-Nano Stock 1993), add native Port 2 ST/Amiga/USB Mouse, Pro Controller remapping, a native Bullfrog SETTINGS menu, and optionally build the 4 MiB uncompressed edition with Playable Mega-Park, Sandbox $1M &amp; 93C86 auto-save. Runs 100% locally in your browser — your ROM is never uploaded.</p>
+    <ul class="chips" id="heroChips" role="list">
+      <li>+50–58% FPS (MiSTer Stock)</li>
+      <li>64-Entry Async GPU RLE</li>
+      <li>Port 2 Mouse + Edge Scroll</li>
+      <li>Native Bullfrog SETTINGS</li>
+      <li>4 MiB Extras + 93C86 Save</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2 id="editionTitle">1. Choose your edition</h2>
+    <fieldset class="edition-fieldset">
+      <legend class="visually-hidden" id="editionLegend">Patch edition</legend>
+      <div class="edition-grid">
+        <label class="edition-option" for="edV2">
+          <input class="visually-hidden" type="radio" name="edition" id="edV2" value="v2" checked>
+          <span class="edition-head">
+            <span class="edition-name" id="edV2Name">v2.0 — 4 MiB Edition</span>
+            <span class="edition-badge" id="edV2Badge">Recommended</span>
+          </span>
+          <span class="edition-desc" id="edV2Desc">All v1.0 optimizations &amp; controls PLUS 44 uncompressed ROM blocks (7.9x lower load stalls), fast-DRAM hotspots, 2-page SETTINGS, Playable Mega-Park, Sandbox $1M, Unlock All &amp; 93C86 auto-save.</span>
+        </label>
+
+        <label class="edition-option" for="edV1">
+          <input class="visually-hidden" type="radio" name="edition" id="edV1" value="v1">
+          <span class="edition-head">
+            <span class="edition-name" id="edV1Name">v1.0 — 2 MiB Edition</span>
+            <span class="edition-badge edition-badge-muted" id="edV1Badge">Original Size</span>
+          </span>
+          <span class="edition-desc" id="edV1Desc">Exact original 2 MiB cartridge size with full Stage 1–8b performance patches, Port 2 Mouse, Pro Controller remapper &amp; 1-page SETTINGS menu. Compatible with 2 MiB EPROMs &amp; Skunkboard.</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <h2 id="stepTitle">2. Select your original 1995 Theme Park ROM</h2>
+    <label class="dropzone" id="dropzone" for="romInput">
+      <input class="visually-hidden" type="file" id="romInput" accept=".j64,.jag,.rom,.bin" aria-describedby="dropHint">
+      <span class="drop-title" id="dropTitle">Click here or drag &amp; drop Theme Park (World).j64 (2 MB)</span>
+      <span class="drop-hint" id="dropHint">Expected retail dump: CRC32 0x47EBC158 (byte-swapped .jag &amp; headered dumps are normalized automatically)</span>
+    </label>
+
+    <div class="status-box" id="statusBox" role="status" aria-live="polite" aria-atomic="true">Waiting for your original 2 MB Theme Park ROM...</div>
+
+    <div class="actions">
+      <button type="button" class="primary-btn" id="applyBtn" disabled>Patch &amp; Download Theme Park (4MB Opt v2.0).j64</button>
+      <a class="secondary-link" id="bpsDownload" href="theme_park_stock_opt_v1_2mb.bps" download="theme_park_stock_opt_v1_2mb.bps" hidden>Download v1.0 .bps</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 id="highlightsTitle">What is included</h2>
+    <div class="grid" id="highlightsGrid"></div>
+  </section>
+
+  <section class="section">
+    <h2 id="infoTitle">Controls, Comparison, Technical Notes &amp; Checksums</h2>
+
+    <details open>
+      <summary id="ctrlSummary">Mouse, Pro Controller &amp; SETTINGS Menu Guide</summary>
+      <div class="details-body" id="ctrlBody"></div>
+    </details>
+
+    <details>
+      <summary id="cmpSummary">Retail (1995) vs 2 MiB v1.0 vs 4 MiB v2.0 Comparison</summary>
+      <div class="details-body table-wrap">
+        <table class="data-table" id="cmpTable"></table>
+      </div>
+    </details>
+
+    <details>
+      <summary id="techSummary">Technical Breakdown (GPU RLE / DSP Audio / 4 MiB Unpacked / 93C86)</summary>
+      <div class="details-body" id="techBody"></div>
+    </details>
+
+    <details>
+      <summary id="compatSummary">Verification Status &amp; Hardware Compatibility</summary>
+      <div class="details-body" id="compatBody"></div>
+    </details>
+
+    <details>
+      <summary id="hashSummary">Technical Checksums (Input ROM, Clean Overlay &amp; Output ROM)</summary>
+      <div class="details-body table-wrap">
+        <table class="data-table">
+          <caption class="visually-hidden" id="hashCaption">Patch and ROM cryptographic checksums</caption>
+          <tbody id="hashTableBody"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <p class="legal" id="legalNote"></p>
+  </section>
+</main>
+
+<footer class="pagefoot">
+  <div class="wrap pagefoot-inner">
+    <span>Theme Park · 4 MiB v2.0 &amp; 2 MiB v1.0 · Jano 2026-12-10</span>
+    <span class="foot-links">
+      <a href="theme_park_stock_opt_v1_2mb.bps" download="theme_park_stock_opt_v1_2mb.bps">v1.0 2MB .bps</a>
+      <a href="README.txt">README.txt</a>
+      <a href="SHA256SUMS.txt">SHA256SUMS.txt</a>
+    </span>
+    <span id="footRight">Clean-Room JS RNC1 + BPS1 + CRC32 + SHA-256 · 100% local in browser</span>
+  </div>
+</footer>
+
+<script>
+const META = {"releaseDate": "2026-12-10", "inSize": 2097152, "inCrc": "0x47EBC158", "inCrcNum": 1206632792, "inSha256": "11514e5b703d36329f2775b91afff139734aaeb3bab208613e4b250a7a8fa064", "editions": {"v2": {"version": "v2.0 (4 MiB)", "bpsFile": null, "bpsSize": 12589, "bpsCrc": "0x9F489C1C", "bpsSha256": "1f3229a7e0212b9bb6dcb14578aa8f94cd2ebcb201b0009576e1dbb73db882c7", "unpackedBaseCrc": "0x0A5310CA", "outName": "Theme Park (4MB Opt v2.0).j64", "outSize": 4194304, "outCrc": "0x709C556A", "outSha256": "43756a501a6199725563eb3313291dc79dc986d7449627394c96dca31f914915"}, "v1": {"version": "v1.0 (2 MiB)", "bpsFile": "theme_park_stock_opt_v1_2mb.bps", "bpsSize": 9309, "bpsCrc": "0xBC65D7C2", "bpsSha256": "ad1e2d7c90b42583f3f9f3fe46048e7be905063c9c54346142b3031c9258665b", "outName": "Theme Park (Stock Opt v1.0 2MB).j64", "outSize": 2097152, "outCrc": "0xFC578D77", "outSha256": "fbfa723c501aaf5371cee6aa8e83728e5cb67a9c0d6761cc8d6e6163503ddc2a"}}};
+const PATCHES_B64 = {"v2": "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", "v1": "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okDnRvwnADAQMigAAkKQRt80AIRBZ1QI6AADAAl0ABQtAARSQtRCwcLDwtB5AAUE9GoCcAAMQAKAbwQwPAKAM8AABQT0M8AABQT80nkABQT2agJyAAxBAZBvBDI8AZAzwQAFBPYzwQAFBP5OdXAAEC0AGEH6Abx0ABQwAABD+gG+dgAWMQAAeAAYNSAA2EFqBjgDU0RgBrhDbQJ4ABuEIAAMQAABZhASOCyrAgEA/IIEEcEsq051DEAABmYmDAQAAmwsyPwABUH6AYzQxBtYAAwbWAANG1gADhtYAA8bWAAQTnUMQAAHbQYbfAACAApOdUH6AT5wABAwMAByABI1AABB+gFGcAAQMDAA0EHQQEH6AZ7Q8AAATnVKOCzDZgggfAAFvUROdUjn/3BH+Cy6SisAEWYAAKhSawAUMDgp6DIAkmsAFnQ8CDkABADxQANmAnQyskJlGDYrABTGwsb8AAqGwTdDABJCawAUN0AAFkp5AB8+2GZmIDkA8CEU4kBl9iJ5AAW8iNL8CJAgPAUFBQV+DXwJIsBRzv/80vwBGFHP//IkeQAFvIjU/AsUeAA4KwASDEQD528EODwD54j8AGQwBGEkQkRIRIj8AAowBGEYcAphFEJESEQwBGEMTN8O/yB8AAW9RE51wPwABUP6AHDSwCBKNjzy8nIEFBkIAgACZwYwgzFDAUAIAgABZwgxQwACMUMBQggCAABnCDFDAAQxQwFE0PwCgFHJ/9BQik51BAUGBwgJCgwNDg8QBAQCBAMCAw4ODg4OAAQICg4RExYWFhYWAAcIAwIACQQCBgcFBQUHAgYCAgcHAQcEBwcBBwEHBQUHAQEHBAcBBwcEBwUHBwEBAQEHBQcFBwcFBwEHAAAAAAIAAKoAtgDBAM0A2QDkAPAA+wEFAQ8BGQEjARUBGAEbAR4BIQEqATMBOQFFAU8BWwFiAWcBbgFiAWcBbgFbAV8BcwF7AYMBigGXAZ0BowGsAbIBugHAAckB0gHeAekB9AFbVEhFTUUgUEFSSyBPUFQgLSBTRVRUSU5HUwBEUEFEL01PVVNFOiBFRElUICAgQS9PUFQ6IEVYSVQAT1BUSU9OOiBTRVRUSU5HUwBNT1VTRSBTUEVFRABNT1VTRSBNT0RFAFBBUksgQ1VSU09SAEVER0UgU0NST0xMAERQQUQgU1BFRUQARlBTIENPVU5URVIAUFJPIFBSRVNFVABQUk8gTCAoNCkAUFJPIFIgKDYpAFBSTyBYICg5KQBQUk8gWSAoOCkAUFJPIFogKDcpADFYADJYADNYADRYAEFUQVJJIFNUAFNUIFktSU5WAEFNSUdBAEFNSUdBIFktSU5WAEZSRUUgUk9BTQBDRU5URVIgTE9DSwBPRkYAT04AU0xPVwBOT1JNQUwARkFTVABERUZBVUxUAEJVSUxERVIAQ1VTVE9NAFNMT1cgLyBSSURFUwBSSURFUwBTSE9QUwBGRUFUVVJFUwBQQVRIUwBTQ0VORVJZAFNUQUZGAE9WRVJWSUVXAEZJTkFOQ0VTAFRPT0xCQVIgKEMpAFNFTEVDVCAoQikAQ0FOQ0VMIChBKQBQQVVTRQAAYAmAWMHrR3eNV/zC12W8"};
+
+const COPY = {
+  en: {
+    docTitle: "Theme Park (Atari Jaguar) — Stock (1993) Patcher (4 MiB v2.0 / 2 MiB v1.0)",
+    skipLink: "Skip to main content",
+    topMeta: "Clean-Room · 100% local in browser",
+    heroEyebrow: "Atari Jaguar (1993 Stock) · Clean-Room Offline Patcher",
+    heroTitle: "Theme Park — Stock (1993) Optimized Patcher",
+    heroLead: "Dramatically boost full-park frame rate (+50–58% on MiSTer DE10-Nano Stock 1993), add native Port 2 ST/Amiga/USB Mouse, Pro Controller remapping, a native Bullfrog SETTINGS menu, and optionally build the 4 MiB uncompressed edition with Playable Mega-Park, Sandbox $1M & 93C86 auto-save. Runs 100% locally in your browser — your ROM is never uploaded.",
+    chips: [
+      "+50–58% FPS (MiSTer Stock)",
+      "64-Entry Async GPU RLE",
+      "Port 2 Mouse + Edge Scroll",
+      "Native Bullfrog SETTINGS",
+      "4 MiB Extras + 93C86 Save"
+    ],
+    editionTitle: "1. Choose your edition",
+    editionLegend: "Patch edition",
+    edV2Name: "v2.0 — 4 MiB Edition",
+    edV2Badge: "Recommended",
+    edV2Desc: "All v1.0 optimizations & controls PLUS 44 uncompressed ROM blocks (7.9x lower load stalls), fast-DRAM hotspots, 2-page SETTINGS, Playable Mega-Park, Sandbox $1M, Unlock All & 93C86 auto-save.",
+    edV1Name: "v1.0 — 2 MiB Edition",
+    edV1Badge: "Original Size",
+    edV1Desc: "Exact original 2 MiB cartridge size with full Stage 1–8b performance patches, Port 2 Mouse, Pro Controller remapper & 1-page SETTINGS menu. Compatible with 2 MiB EPROMs & Skunkboard.",
+    stepTitle: "2. Select your original 1995 Theme Park ROM",
+    dropTitle: "Click here or drag & drop Theme Park (World).j64 (2 MB)",
+    dropHint: "Expected retail dump: CRC32 " + META.inCrc + " (byte-swapped .jag & headered dumps are normalized automatically)",
+    statusWait: "Waiting for your original 2 MB Theme Park ROM...",
+    applyPrefix: "Patch & Download ",
+    bpsLabel: "Download v1.0 .bps (%KB% KB)",
+    highlightsTitleV2: "What is included in v2.0 (4 MiB Stock 1993 Edition)",
+    highlightsTitleV1: "What is included in v1.0 (2 MiB Stock 1993 Edition)",
+    cardsV2: [
+      {
+        title: "4 MiB Uncompressed Speed & Zero-Stall Loading",
+        items: [
+          "44 retail RNC1 blocks unpacked locally from your ROM (sprite bank, audio bank, built-in Mega-Park & all 15 menu screens)",
+          "Fast unrolled 32-byte 68000 ROM-to-DRAM loader + 64-bit TOM Blitter DMA for in-DRAM copies and fills",
+          "Extra fast-DRAM 68000 optimizations across RNG, sprite dispatch, HUD text rendering & integer math",
+          "+20.3% extra overall throughput & 7.9x lower peak loading stalls vs 2 MiB v1.0 (JagLab 4,900-VBL tour)"
+        ]
+      },
+      {
+        title: "4 MiB Exclusives (SETTINGS Page 2)",
+        items: [
+          "START MODE: NORMAL, Playable Bullfrog MEGA-PARK ($250K treasury), SANDBOX 1M ($1M + All Unlocked) or RICH 250K",
+          "UNLOCK ALL RIDES: instant access to all 29 Rides, 17 Shops & 19 Features",
+          "Live Pause actions: ADD 100K CASH & LOAD MEGA-PARK anytime in-game",
+          "Non-destructive 93C86 (2,048 B) auto-detect: auto-saves all Settings on MiSTer while leaving retail campaign slots untouched"
+        ]
+      },
+      {
+        title: "Full v1.0 Performance & Modern Controls",
+        items: [
+          "64-entry async GPU RLE engine, TOM odd-field VBL timing fix, 1-blit speech-bubble cache & 32-bit cached JERRY DSP mixer",
+          "900 Hz Port 2 ST/Amiga/USB Mouse with Free Roam, Edge Scroll, 100 ms LMB+RMB=C chord & 1-click Advisor toolbar",
+          "Symmetric Q2 60 Hz D-Pad curve + Pro Controller L/R/X/Y/Z remapper (14 actions, 3 presets)",
+          "Optional live top-right FPS Counter + signed 4 MiB Stock 1993 cartridge (jagcrypt -u)"
+        ]
+      }
+    ],
+    cardsV1: [
+      {
+        title: "+50% to +58% Real-Silicon Full-Park FPS",
+        items: [
+          "64-entry async GPU RLE sprite engine with register-based queue (-48.7% GPU cold starts)",
+          "Fixes TOM odd-field vertical-counter timing bug: unlocks smooth 20 FPS instead of dropping 30->15 FPS",
+          "1-blit Phrase-Mode Blitter cache for Advisor speech bubbles (~1.7 -> 0.0 VBL/frame)",
+          "32-bit cached JERRY DSP audio mixer (-28.2% DSP bus contention) + fast 68000 math & render loops"
+        ]
+      },
+      {
+        title: "Port 2 Mouse, Pro Controller & Native SETTINGS",
+        items: [
+          "900 Hz fast-exit Port 2 Mouse (MiSTer JoyPort2 / ST / Amiga): Free Roam in-park & smooth Edge Scroll",
+          "LMB = Select/Place (B), RMB = Cancel/Rotate/Bulldoze (A), LMB+RMB = Toolbar (C, 100 ms latch), 1-click Advisor opens Toolbar",
+          "Pro Controller L/R/X/Y/Z full 14-action remapper + precision 60 Hz D-Pad curve",
+          "Native Bullfrog SETTINGS overlay (OPTION on Title or Pause) + optional live FPS HUD"
+        ]
+      },
+      {
+        title: "100% Original 2 MiB Cartridge Footprint",
+        items: [
+          "Exact 2,097,152-byte flat cartridge signed with Atari SDK jagcrypt -u",
+          "Compatible with 2 MiB EPROM repros, 2 MiB Skunkboard banks, GameDrive, MiSTer & emulators",
+          "Leaves the stock 128-byte 93C46 EEPROM 100% untouched for retail campaign saves",
+          "Also downloadable as a tiny standalone 9 KB Flips-compatible .bps file"
+        ]
+      }
+    ],
+    infoTitle: "Controls, Comparison, Technical Notes & Checksums",
+    ctrlSummary: "Mouse, Pro Controller & SETTINGS Menu Guide",
+    ctrlLines: [
+      "Open Native SETTINGS Menu: press OPTION on the Title Screen or while PAUSED in-game. In v2.0 (4 MiB), press C (or select row 12) to switch between Page 1 (Controls) and Page 2 (4MB Extras & Parks). Press A or OPTION to exit (auto-saves on 93C86).",
+      "MiSTer FPGA Mouse Setup: open OSD -> Mouse: JoyPort2 and use any USB mouse (coexists live with Port 1 JagPad / Pro Controller). On JagLab / BigPEmu, set Port 2 to Atari ST Mouse.",
+      "Mouse Controls In-Park: LMB = Select / Place / Confirm (B) · RMB = Cancel / Rotate / Bulldoze (A) · LMB + RMB together = Toggle Build Toolbar (C, 100 ms latched chord so quick clicks never drop or accidentally bulldoze). Clicking LMB directly on the bottom-left Advisor / Date badge while the toolbar is closed also opens the Build Toolbar in one click!",
+      "In-Park Free Roam & Edge Scroll: moving the Port 2 mouse automatically unlocks PC/Amiga Free Roam cursor movement across the full park and scrolls the map when touching screen borders (configurable speed/mode in SETTINGS). Pure-gamepad players keep retail center-lock.",
+      "In-Pause Quick Hotkeys: press * (STAR) to cycle Mouse Speed (1x–4x, default 2x) · press # (HASH) to cycle Mouse wiring/Y-axis (ST, ST Y-Inv, Amiga-on-ST, Amiga Y-Inv).",
+      "Jaguar Pro Controller (Port 1, or keypad digits 4/6/9/8/7): L, R, X, Y, Z are independently remappable in SETTINGS across 14 native Theme Park shortcuts (SLOW/RIDES, RIDES, SHOPS, FEATURES, PATHS, SCENERY, STAFF, OVERVIEW, FINANCES, TOOLBAR, SELECT, CANCEL, PAUSE, OFF) with DEFAULT, BUILDER & CUSTOM presets."
+    ],
+    cmpSummary: "Retail (1995) vs 2 MiB v1.0 vs 4 MiB v2.0 Comparison",
+    cmpHeaders: ["Feature / Metric", "Retail (1995, 2 MiB)", "v1.0 (2 MiB)", "v2.0 (4 MiB)"],
+    cmpRows: [
+      ["Cartridge Size / Signing", "2 MiB Retail", "2 MiB (jagcrypt -u)", "4 MiB (jagcrypt -u)"],
+      ["ROM Resources", "100% RNC1 packed", "100% RNC1 packed", "44 blocks unpacked (264 KB free)"],
+      ["Sprite Engine & Audio", "Sync GPU RLE + uncached DSP", "64-entry Async GPU RLE + 32-bit DSP", "Same Async GPU RLE + 32-bit DSP"],
+      ["Real MiSTer DE10-Nano FPS (dense park)", "9.6 – 10.0 FPS", "15.0 – 15.2 FPS (+50–58%)", "Cold boot + Attract Mega-Park verified*"],
+      ["JagLab 4,900-VBL Tour (--stock --strict)", "11.82 FPS (998f park)", "19.90 FPS (max stall 363 VBL)", "23.93 FPS (+20.3%, max stall 46 VBL)"],
+      ["Port 2 Mouse + Pro Pad + SETTINGS", "No", "Yes (1-page SETTINGS)", "Yes (2-page SETTINGS)"],
+      ["Playable Mega-Park / Sandbox $1M / +100K", "No", "No", "Yes (Page 2 Extras)"],
+      ["Persistent Settings Save", "93C46 (128 B, slots only)", "Soft-reset DRAM only", "Auto 93C86 (2 KB) on MiSTer / safe 93C46 fallback"]
+    ],
+    techSummary: "Architecture Overview (GPU RLE / DSP Audio / 4 MiB Uncompressed / 93C86)",
+    techLines: [
+      "Core Rendering & Audio Engine (both v1.0 & v2.0): 64-entry asynchronous GPU RLE sprite queue in TOM local SRAM, TOM odd-field VBL synchronization fix (unlocking 20 FPS on 3-VBL frames), 1-blit Phrase-Mode Blitter cache for Advisor speech bubbles, 32-bit cached JERRY DSP audio mixer, and streamlined 68000 map-render and math loops.",
+      "Why Sprites Stay RLE in 4 MiB: Pre-expanded flat 2D sprites were benchmarked on physical MiSTer DE10-Nano (12.0–13.5 FPS) and rejected because rectangular isometric sprites add +62% transparent corners requiring read-modify-write Blitter cycles. Keeping the asynchronous GPU RLE engine delivers higher real-silicon FPS.",
+      "4 MiB Uncompressed Layout & Fast DRAM (v2.0): Unpacks 44 retail RNC1 blocks into 4 MiB ROM space for near-instant screen and park loading, combines unrolled 32-byte 68000 ROM-to-DRAM transfers with 64-bit TOM Blitter DMA for in-DRAM copies/fills, and places hot 68000 routines in fast DRAM.",
+      "Non-Destructive 93C86 Auto-Detection (v2.0): Probes safely at boot with zero EEPROM writes; upgrades to 13-bit 93C86 addressing only when a 2 KB EEPROM is detected (such as MiSTer FPGA auto-EEPROM), storing Settings & 4MB Extras in extended space while keeping all 5 retail campaign slots untouched.",
+      "100% Clean-Room Browser Delivery: No copyrighted game assets are stored or redistributed; your browser unpacks your own legal 2 MiB ROM locally and applies only our small clean-room assembly overlay (~12.6 KB) and universal RSA signature header."
+    ],
+    compatSummary: "Verification Status & Hardware Compatibility",
+    compatLines: [
+      "Strictly Stock (1993) Atari Jaguar Hardware: 26.59 MHz TOM/JERRY, 13.30 MHz 68000, 2 MB DRAM, zero caches, zero Jaguar Pro registers, signed with Atari SDK jagcrypt -u (Universal Header).",
+      "Physical MiSTer DE10-Nano (Stock 1993 core): v1.0 hardware-verified at 15.0–15.2 FPS in dense full parks (vs 9.6–10.0 FPS Retail) with USB Mouse (JoyPort2), Free Roam, Edge Scroll, LMB+RMB chord, 1-click Advisor & SETTINGS; v2.0 cold-boot RSA + uncompressed Attract Mega-Park verified on real silicon (*interactive v2.0 full-park FPS & 93C86 persistence ready for playtesting).",
+      "JagLab (--headless --stock --strict + real BIOS): both v1.0 and v2.0 pass the 4,900-VBL tour and live park E2E tests (SANDBOX 1M, +100K, LOAD MEGA-PARK) with 0 strict HWBugs.pdf errata hits, 0 audio underruns, and 0 68000 faults.",
+      "Original 1993 physical console / GameDrive / Skunkboard: v1.0 fits 2 MiB banks/EPROMs; v2.0 targets 4 MiB flashcarts (GameDrive / Skunkboard 4 MiB). Community real-console reports are very welcome!"
+    ],
+    hashSummary: "Technical Checksums (Input ROM, Clean Overlay & Output ROM)",
+    hashCaption: "Patch and ROM cryptographic checksums",
+    hashLabels: ["Input ROM", "Input SHA-256", "Clean-Room Patch Payload", "Payload SHA-256", "Output ROM", "Output SHA-256"],
+    legal: "Legal notice: Zero copyrighted ROM binaries, sprites, maps, or audio from Bullfrog Productions, Electronic Arts, or Atari are stored or distributed here. Both editions apply exclusively clean-room assembly code locally in your browser against your own legal dump of Theme Park (World).j64.",
+    footRight: "Clean-Room JS RNC1 + BPS1 + CRC32 + SHA-256 · 100% local in browser",
+    normExact: "Exact Big-Endian retail dump (CRC32 " + META.inCrc + ")",
+    normSwap: "16-bit byte-swapped dump detected & normalized automatically (" + META.inCrc + ")",
+    normHdr: "Headered dump detected (%N% B header stripped automatically -> " + META.inCrc + ")",
+    normHdrSwap: "Headered + byte-swapped dump detected (%N% B header stripped & normalized -> " + META.inCrc + ")",
+    romOk: "[OK] Original ROM verified\n  File   : %NAME% (%SIZE% bytes)\n  Status : %NOTE%\n  CRC32  : %CRC% (VALID)\n  SHA-256: %SHA%",
+    romBad: "[ERROR] Unrecognized ROM dump\n  File   : %NAME% (%SIZE% bytes)\n  CRC32  : %CRC%\n  Expect : Theme Park (World).j64 (2,097,152 bytes, CRC32 " + META.inCrc + ")",
+    patching: "Building & verifying %OUT% locally in your browser...",
+    patchOk: "[SUCCESS] %OUT% built & verified!\n  Edition: %VER%\n  Size   : %SIZE% bytes\n  CRC32  : %CRC% (EXACT MATCH)\n  SHA-256: %SHA%\n  Download started automatically.",
+    patchErr: "[ERROR] Patching failed: %MSG%"
+  },
+  es: {
+    docTitle: "Theme Park (Atari Jaguar) — Parcheador Stock (1993) (4 MiB v2.0 / 2 MiB v1.0)",
+    skipLink: "Saltar al contenido principal",
+    topMeta: "Clean-Room · 100% local en navegador",
+    heroEyebrow: "Atari Jaguar (Stock 1993) · Parcheador Offline Clean-Room",
+    heroTitle: "Theme Park — Parcheador Optimizado Stock (1993)",
+    heroLead: "Aumenta drásticamente los FPS en parques llenos (+50–58% en MiSTer DE10-Nano Stock 1993), añade ratón nativo en Puerto 2 (ST/Amiga/USB), remapeo de Pro Controller, menú nativo Bullfrog SETTINGS y la edición de 4 MiB sin compresión con Mega-Park jugable, Sandbox $1M y auto-guardado 93C86. Se ejecuta 100% local en tu navegador: tu ROM nunca se sube a ningún servidor.",
+    chips: [
+      "+50–58% FPS (MiSTer Stock)",
+      "GPU RLE Asíncrono (64)",
+      "Ratón Puerto 2 + Edge Scroll",
+      "Menú Bullfrog SETTINGS",
+      "Extras 4 MiB + 93C86 Save"
+    ],
+    editionTitle: "1. Elige tu edición",
+    editionLegend: "Edición del parche",
+    edV2Name: "v2.0 — Edición 4 MiB",
+    edV2Badge: "Recomendada",
+    edV2Desc: "Todas las optimizaciones y controles de v1.0 MÁS 44 bloques descomprimidos en ROM (7.9× menos tirones de carga), hotspots en DRAM rápida, SETTINGS de 2 páginas, Mega-Park jugable, Sandbox $1M, Desbloquear Todo y auto-guardado 93C86.",
+    edV1Name: "v1.0 — Edición 2 MiB",
+    edV1Badge: "Tamaño Original",
+    edV1Desc: "Tamaño exacto original de cartucho de 2 MiB con toda la suite de rendimiento Stage 1–8b, ratón en Puerto 2, remapeo Pro Controller y menú SETTINGS de 1 página. Compatible con EPROMs de 2 MiB y Skunkboard.",
+    stepTitle: "2. Selecciona tu ROM original de Theme Park (1995)",
+    dropTitle: "Haz clic aquí o arrastra Theme Park (World).j64 (2 MB)",
+    dropHint: "Volcado retail esperado: CRC32 " + META.inCrc + " (los volcados .jag con byte-swap o cabecera se normalizan automáticamente)",
+    statusWait: "Esperando tu ROM original de Theme Park (2 MB)...",
+    applyPrefix: "Parchear y Descargar ",
+    bpsLabel: "Descargar .bps v1.0 (%KB% KB)",
+    highlightsTitleV2: "Qué incluye v2.0 (Edición Stock 1993 de 4 MiB)",
+    highlightsTitleV1: "Qué incluye v1.0 (Edición Stock 1993 de 2 MiB)",
+    cardsV2: [
+      {
+        title: "Velocidad 4 MiB sin Compresión y Carga Instantánea",
+        items: [
+          "44 bloques RNC1 descomprimidos localmente desde tu ROM (sprites, banco de audio, Mega-Park integrado y las 15 pantallas de menú)",
+          "Cargador ROM-a-DRAM acelerado en 68000 + TOM Blitter DMA 64 bits para copias y rellenos en DRAM",
+          "Optimizaciones extra de 68000 en DRAM rápida para aleatoriedad, despacho de sprites, texto HUD y matemáticas",
+          "+20.3% más rendimiento global y 7.9× menos tirones de carga vs 2 MiB v1.0 (tour JagLab de 4,900 VBLs)"
+        ]
+      },
+      {
+        title: "Exclusivas de 4 MiB (SETTINGS Página 2)",
+        items: [
+          "START MODE: NORMAL, MEGA-PARK jugable ($250K de caja), SANDBOX 1M ($1M + Todo desbloqueado) o RICH 250K",
+          "UNLOCK ALL RIDES: desbloqueo inmediato de 29 atracciones, 17 tiendas y 19 decoraciones",
+          "Acciones en vivo desde Pausa: ADD 100K CASH y LOAD MEGA-PARK en cualquier momento",
+          "Detección automática no destructiva de 93C86 (2,048 B): guarda tus ajustes en MiSTer dejando intactas las 5 ranuras de partida originales"
+        ]
+      },
+      {
+        title: "Todo el Rendimiento y Controles de v1.0",
+        items: [
+          "Motor GPU RLE asíncrono de 64 entradas, fix de sincronización vertical TOM, caché Blitter de 1 blit para el asesor y mezclador JERRY DSP en 32 bits",
+          "Ratón Puerto 2 a 900 Hz (ST/Amiga/USB) con Free Roam, Edge Scroll, acorde LMB+RMB=C de 100 ms y clic único en el asesor",
+          "Curva D-Pad Q2 de 60 Hz + remapeador Pro Controller L/R/X/Y/Z (14 acciones y 3 presets)",
+          "Contador de FPS en vivo opcional + cartucho de 4 MiB Stock 1993 firmado (jagcrypt -u)"
+        ]
+      }
+    ],
+    cardsV1: [
+      {
+        title: "+50% a +58% FPS Reales en Parque Lleno",
+        items: [
+          "Motor GPU RLE asíncrono de 64 entradas con cola en registros (-48.7% arranques en frío de GPU)",
+          "Corrige el bug de sincronización de campo impar en TOM: desbloquea 20 FPS suaves en vez de caer de 30 a 15 FPS",
+          "Caché Blitter Phrase-Mode de 1 blit para los globos de texto del asesor (~1.7 -> 0.0 VBL/frame)",
+          "Mezclador de audio JERRY DSP cacheado en 32 bits (-28.2% espera de bus DSP) + matemáticas y render 68000 optimizados"
+        ]
+      },
+      {
+        title: "Ratón Puerto 2, Pro Controller y Menú SETTINGS",
+        items: [
+          "Ratón Puerto 2 a 900 Hz con salida rápida (MiSTer JoyPort2 / ST / Amiga): Free Roam en el parque y Edge Scroll",
+          "LMB = Seleccionar/Colocar (B), RMB = Cancelar/Rotar/Demoler (A), LMB+RMB = Barra (C, 100 ms), clic en asesor abre Barra",
+          "Remapeador completo de Pro Controller L/R/X/Y/Z (14 acciones) + curva D-Pad de precisión a 60 Hz",
+          "Menú nativo Bullfrog SETTINGS (OPTION en Título o en Pausa) + contador de FPS opcional"
+        ]
+      },
+      {
+        title: "Tamaño Original Exacto de Cartucho de 2 MiB",
+        items: [
+          "Imagen plana exacta de 2,097,152 bytes firmada con Atari SDK jagcrypt -u",
+          "Compatible con repros EPROM de 2 MiB, bancos de 2 MiB de Skunkboard, GameDrive, MiSTer y emuladores",
+          "Mantiene la EEPROM retail 93C46 de 128 B 100% intacta para tus partidas de campaña",
+          "También descargable como archivo .bps independiente de 9 KB compatible con Flips"
+        ]
+      }
+    ],
+    infoTitle: "Controles, Comparativa, Detalles Técnicos y Checksums",
+    ctrlSummary: "Guía de Ratón, Pro Controller y Menú SETTINGS",
+    ctrlLines: [
+      "Abrir menú nativo SETTINGS: pulsa OPTION en la pantalla de Título o mientras estás en PAUSA. En v2.0 (4 MiB), pulsa C (o elige la fila 12) para cambiar entre Página 1 (Controles) y Página 2 (Extras 4 MiB). Pulsa A u OPTION para salir (guarda automáticamente en 93C86).",
+      "Configuración de ratón en MiSTer FPGA: abre OSD -> Mouse: JoyPort2 y usa cualquier ratón USB (convive a la vez con el mando/Pro Controller en Puerto 1). En JagLab / BigPEmu, selecciona Atari ST Mouse en Puerto 2.",
+      "Controles de ratón en el parque: LMB = Seleccionar / Colocar / Confirmar (B) · RMB = Cancelar / Rotar / Demoler (A) · LMB + RMB a la vez = Abrir/Cerrar barra de construcción (C, latcheado 100 ms para no fallar ni demoler por error). Hacer un clic izquierdo sobre el asesor/calendario abajo a la izquierda también abre la barra de construcción al instante.",
+      "Free Roam y Edge Scroll: al mover el ratón en Puerto 2 se desbloquea el cursor libre estilo PC/Amiga por todo el parque y la cámara se desplaza al tocar los bordes de pantalla (configurable en SETTINGS). Si juegas solo con mando se mantiene el centrado original.",
+      "Atajos rápidos en Pausa: * (ASTERISCO) cambia la velocidad del ratón (1×–4×, por defecto 2×) · # (ALMOHADILLA) cambia el modo/eje Y (ST, ST Y-Inv, Amiga-en-ST, Amiga Y-Inv).",
+      "Jaguar Pro Controller (Puerto 1 o teclas 4/6/9/8/7): L, R, X, Y, Z son totalmente remapeables en SETTINGS entre 14 accesos nativos (SLOW/RIDES, RIDES, SHOPS, FEATURES, PATHS, SCENERY, STAFF, OVERVIEW, FINANCES, TOOLBAR, SELECT, CANCEL, PAUSE, OFF) con presets DEFAULT, BUILDER y CUSTOM."
+    ],
+    cmpSummary: "Comparativa: Retail (1995) vs 2 MiB v1.0 vs 4 MiB v2.0",
+    cmpHeaders: ["Característica / Métrica", "Retail (1995, 2 MiB)", "v1.0 (2 MiB)", "v2.0 (4 MiB)"],
+    cmpRows: [
+      ["Tamaño / Firma", "2 MiB Retail", "2 MiB (jagcrypt -u)", "4 MiB (jagcrypt -u)"],
+      ["Recursos en ROM", "100% comprimido RNC1", "100% comprimido RNC1", "44 bloques descomprimidos (264 KB libres)"],
+      ["Motor de Sprites y Audio", "GPU RLE síncrono + DSP sin caché", "GPU RLE asíncrono (64) + DSP 32-bit", "Mismo GPU RLE asíncrono + DSP 32-bit"],
+      ["FPS reales MiSTer DE10-Nano (parque denso)", "9.6 – 10.0 FPS", "15.0 – 15.2 FPS (+50–58%)", "Arranque frío + Attract Mega-Park verificado*"],
+      ["Tour JagLab 4,900 VBLs (--stock --strict)", "11.82 FPS (998f parque)", "19.90 FPS (pico carga 363 VBL)", "23.93 FPS (+20.3%, pico carga 46 VBL)"],
+      ["Ratón Puerto 2 + Pro Pad + SETTINGS", "No", "Sí (SETTINGS 1 pág.)", "Sí (SETTINGS 2 págs.)"],
+      ["Mega-Park jugable / Sandbox $1M / +100K", "No", "No", "Sí (Extras Página 2)"],
+      ["Persistencia de ajustes", "93C46 (128 B, solo ranuras)", "Solo soft-reset en DRAM", "Auto 93C86 (2 KB) en MiSTer / fallback seguro 93C46"]
+    ],
+    techSummary: "Resumen de Arquitectura (GPU RLE / Audio DSP / 4 MiB sin Compresión / 93C86)",
+    techLines: [
+      "Motor de Renderizado y Audio (v1.0 y v2.0): cola asíncrona GPU RLE de 64 entradas en SRAM local de TOM, corrección de sincronización vertical de campo impar (desbloquea 20 FPS en cuadros de 3 VBL), caché Blitter Phrase-Mode de 1 blit para el asesor, mezclador de audio JERRY DSP cacheado en 32 bits y bucles 68000 optimizados.",
+      "Por qué los sprites siguen en RLE en 4 MiB: los sprites planos 2D pre-expandidos se probaron en MiSTer DE10-Nano real (12.0–13.5 FPS) y se descartaron porque los edificios isométricos rectangulares añaden +62% de esquinas transparentes que obligan a ciclos extra de lectura-escritura en Blitter. Mantener RLE asíncrono en GPU da más FPS reales.",
+      "Mapa 4 MiB sin compresión y DRAM rápida (v2.0): descomprime 44 bloques RNC1 en el espacio de 4 MiB para cargas casi instantáneas entre pantallas y parques, combina transferencias rápidas ROM-a-DRAM en 68000 con TOM Blitter DMA de 64 bits en DRAM, y aloja rutinas críticas en DRAM rápida.",
+      "Detección no destructiva de EEPROM 93C86 (v2.0): realiza un sondeo seguro al arrancar sin escribir en la memoria; activa el direccionamiento de 13 bits solo cuando confirma una EEPROM de 2 KB (como en MiSTer FPGA), guardando tus ajustes en el área extendida sin tocar las 5 ranuras de partida originales.",
+      "Distribución 100% Clean-Room en navegador: no se almacena ni redistribuye ningún recurso con copyright; tu navegador descomprime tu propia ROM legal de 2 MiB localmente y aplica solo nuestro pequeño parche ensamblador clean-room (~12.6 KB) y la cabecera RSA universal."
+    ],
+    compatSummary: "Estado de Verificación y Compatibilidad de Hardware",
+    compatLines: [
+      "Estrictamente para Atari Jaguar Stock (1993): TOM/JERRY 26.59 MHz, 68000 13.30 MHz, 2 MB DRAM, cero cachés, cero registros Pro y firmado con Atari SDK jagcrypt -u (Universal Header).",
+      "MiSTer DE10-Nano físico (core Stock 1993): v1.0 verificado en hardware real a 15.0–15.2 FPS en parques densos (vs 9.6–10.0 FPS Retail) con ratón USB (JoyPort2), Free Roam, Edge Scroll, acorde LMB+RMB, clic en asesor y SETTINGS; v2.0 verificado en silicio real en arranque en frío RSA y Attract Mega-Park descomprimido (*prueba interactiva de FPS en v2.0 y persistencia 93C86 lista para probar en pantalla).",
+      "JagLab (--headless --stock --strict + BIOS real): tanto v1.0 como v2.0 superan el tour de 4,900 VBLs y pruebas E2E en parque vivo (SANDBOX 1M, +100K, LOAD MEGA-PARK) con 0 alertas estrictas de HWBugs.pdf, 0 underruns de audio y 0 excepciones 68000.",
+      "Consola física de 1993 / GameDrive / Skunkboard: v1.0 cabe en EPROMs y bancos de 2 MiB; v2.0 está pensada para flashcarts de 4 MiB (GameDrive / Skunkboard 4 MiB). ¡Los reportes en consola real son muy bienvenidos!"
+    ],
+    hashSummary: "Checksums Técnicos (ROM de Entrada, Parche Limpio y ROM de Salida)",
+    hashCaption: "Checksums criptográficos del parche y las ROMs",
+    hashLabels: ["ROM de entrada", "SHA-256 entrada", "Parche Clean-Room", "SHA-256 parche", "ROM de salida", "SHA-256 salida"],
+    legal: "Aviso legal: Aquí no se almacena ni distribuye ninguna ROM, sprite, mapa ni audio con copyright de Bullfrog Productions, Electronic Arts o Atari. Ambas ediciones aplican exclusivamente código ensamblador clean-room de forma local en tu navegador sobre tu propia copia legal de Theme Park (World).j64.",
+    footRight: "Clean-Room JS RNC1 + BPS1 + CRC32 + SHA-256 · 100% local en tu navegador",
+    normExact: "Volcado retail Big-Endian exacto (CRC32 " + META.inCrc + ")",
+    normSwap: "Volcado con byte-swap de 16 bits detectado y normalizado automáticamente (" + META.inCrc + ")",
+    normHdr: "Volcado con cabecera detectado (%N% B eliminados automáticamente -> " + META.inCrc + ")",
+    normHdrSwap: "Volcado con cabecera y byte-swap detectado (%N% B eliminados y normalizado -> " + META.inCrc + ")",
+    romOk: "[OK] ROM original verificada\n  Archivo: %NAME% (%SIZE% bytes)\n  Estado : %NOTE%\n  CRC32  : %CRC% (VÁLIDO)\n  SHA-256: %SHA%",
+    romBad: "[ERROR] Volcado de ROM no reconocido\n  Archivo: %NAME% (%SIZE% bytes)\n  CRC32  : %CRC%\n  Esperado: Theme Park (World).j64 (2,097,152 bytes, CRC32 " + META.inCrc + ")",
+    patching: "Construyendo y verificando %OUT% localmente en tu navegador...",
+    patchOk: "[LISTO] ¡%OUT% generada y verificada!\n  Edición: %VER%\n  Tamaño : %SIZE% bytes\n  CRC32  : %CRC% (COINCIDENCIA EXACTA)\n  SHA-256: %SHA%\n  La descarga comenzó automáticamente.",
+    patchErr: "[ERROR] Falló el parcheo: %MSG%"
+  }
+};
+
+/* ==========================================================================
+ * Pure-JS Clean-Room Engine: CRC32, RNC1 Unpacker, 4 MiB Layout & BPS1
+ * (Self-contained block — also verified directly in Node.js at build time!)
+ * ========================================================================== */
+/* TP_ENGINE_START */
+const CRC32_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function rncCrc16(bytes, start, len) {
+  let crc = 0;
+  const end = start + len;
+  for (let i = start; i < end; i++) {
+    crc ^= bytes[i];
+    for (let b = 0; b < 8; b++) crc = (crc & 1) ? ((crc >>> 1) ^ 0xA001) : (crc >>> 1);
+  }
+  return crc & 0xFFFF;
+}
+
+function readU32BE(buf, off) {
+  return (((buf[off] << 24) >>> 0) | (buf[off + 1] << 16) | (buf[off + 2] << 8) | buf[off + 3]) >>> 0;
+}
+
+function readU16BE(buf, off) {
+  return (buf[off] << 8) | buf[off + 1];
+}
+
+function writeU32BE(buf, off, val) {
+  buf[off] = (val >>> 24) & 0xFF;
+  buf[off + 1] = (val >>> 16) & 0xFF;
+  buf[off + 2] = (val >>> 8) & 0xFF;
+  buf[off + 3] = val & 0xFF;
+}
+
+function rnc1Unpack(data, offset) {
+  if (data[offset] !== 0x52 || data[offset + 1] !== 0x4E || data[offset + 2] !== 0x43 || data[offset + 3] !== 0x01) {
+    throw new Error("Not an RNC1 stream at 0x" + offset.toString(16));
+  }
+  const unpLen = readU32BE(data, offset + 4);
+  const pckLen = readU32BE(data, offset + 8);
+  const unpCrc = readU16BE(data, offset + 12);
+  const pckCrc = readU16BE(data, offset + 14);
+  const chunks = data[offset + 17];
+  const srcStart = offset + 18;
+  if (rncCrc16(data, srcStart, pckLen) !== pckCrc) {
+    throw new Error("RNC1 packed CRC mismatch at 0x" + offset.toString(16));
+  }
+
+  const out = new Uint8Array(unpLen + 256);
+  let outPos = 0;
+  let pos = 0;
+  let bitbuf = 0;
+  let bitcnt = 0;
+
+  function peekExact(n) {
+    if (bitcnt < n) {
+      const b0 = pos < pckLen ? data[srcStart + pos] : 0;
+      const b1 = (pos + 1) < pckLen ? data[srcStart + pos + 1] : 0;
+      const w = b0 | (b1 << 8);
+      pos += 2;
+      bitbuf = (bitbuf | ((w << bitcnt) >>> 0)) >>> 0;
+      bitcnt += 16;
+    }
+    return (bitbuf & ((1 << n) - 1)) >>> 0;
+  }
+
+  function getBits(n) {
+    const v = peekExact(n);
+    bitbuf = bitbuf >>> n;
+    bitcnt -= n;
+    return v;
+  }
+
+  function readHuffTable() {
+    const n = getBits(5);
+    const lens = new Uint8Array(n);
+    for (let i = 0; i < n; i++) lens[i] = getBits(4);
+    const tbl = [];
+    let code = 0;
+    for (let bl = 1; bl <= 16; bl++) {
+      for (let sym = 0; sym < n; sym++) {
+        if (lens[sym] === bl) {
+          let rev = 0;
+          for (let b = 0; b < bl; b++) {
+            if ((code >>> (bl - 1 - b)) & 1) rev |= (1 << b);
+          }
+          tbl.push([bl, rev >>> 0, sym]);
+          code++;
+        }
+      }
+      code <<= 1;
+    }
+    return tbl;
+  }
+
+  function getHuff(tbl) {
+    for (let i = 0; i < tbl.length; i++) {
+      const entry = tbl[i];
+      if (peekExact(entry[0]) === entry[1]) {
+        getBits(entry[0]);
+        const sym = entry[2];
+        if (sym < 2) return sym;
+        return ((1 << (sym - 1)) | getBits(sym - 1)) >>> 0;
+      }
+    }
+    throw new Error("RNC1 Huffman decode error at 0x" + offset.toString(16));
+  }
+
+  getBits(2);
+  for (let c = 0; c < chunks; c++) {
+    const rawTbl = readHuffTable();
+    const posTbl = readHuffTable();
+    const lenTbl = readHuffTable();
+    const subchunks = getBits(16);
+    for (let sc = 0; sc < subchunks; sc++) {
+      const rawLen = getHuff(rawTbl);
+      if (rawLen) {
+        out.set(data.subarray(srcStart + pos, srcStart + pos + rawLen), outPos);
+        outPos += rawLen;
+        pos += rawLen;
+      }
+      if (sc < subchunks - 1) {
+        const dist = getHuff(posTbl) + 1;
+        const length = getHuff(lenTbl) + 2;
+        for (let k = 0; k < length; k++) {
+          out[outPos] = out[outPos - dist];
+          outPos++;
+        }
+      }
+    }
+  }
+
+  const res = out.subarray(0, unpLen);
+  if (outPos < unpLen || rncCrc16(res, 0, unpLen) !== unpCrc) {
+    throw new Error("RNC1 unpacked CRC mismatch at 0x" + offset.toString(16));
+  }
+  return { data: res, packedTotal: pckLen + 18 };
+}
+
+function prepare4mbUnpackedRom(retail) {
+  const ROM_4MB_SIZE = 4194304;
+  const rom = new Uint8Array(ROM_4MB_SIZE);
+  rom.fill(0xFF);
+  rom.set(retail, 0);
+
+  const exe = rnc1Unpack(retail, 0x18F7EE);
+  const dat = rnc1Unpack(retail, 0x187520);
+  const dramDat = new Uint8Array(dat.data);
+
+  const RES_TABLE_RELOC_BIAS = 0x007B3FD8;
+  const resTblOff = 0x051584 - 0x0500E0;
+  const blobs = [];
+  const holes = [[0x187520, 0x18F7EE + exe.packedTotal]];
+  const rncSet = new Set();
+
+  for (let rid = 0; rid < 67; rid++) {
+    if (rid === 44 || rid === 45) continue;
+    const rawPtr = readU32BE(dramDat, resTblOff + rid * 8);
+    const romPtr = (rawPtr + RES_TABLE_RELOC_BIAS) >>> 0;
+    const ro = romPtr - 0x00800000;
+    if (ro >= 0 && ro <= retail.length - 18 &&
+        retail[ro] === 0x52 && retail[ro + 1] === 0x4E &&
+        retail[ro + 2] === 0x43 && retail[ro + 3] === 0x01) {
+      const u = rnc1Unpack(retail, ro);
+      blobs.push({ name: "res_" + rid, data: u.data });
+      holes.push([ro, ro + u.packedTotal]);
+      rncSet.add(rid);
+    }
+  }
+
+  holes.push([0x210000, ROM_4MB_SIZE]);
+  holes.sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
+
+  const merged = [];
+  for (let i = 0; i < holes.length; i++) {
+    const s = holes[i][0], e = holes[i][1];
+    if (merged.length && s <= merged[merged.length - 1][1] + 2) {
+      if (e > merged[merged.length - 1][1]) merged[merged.length - 1][1] = e;
+    } else {
+      merged.push([s, e]);
+    }
+  }
+
+  const freePools = [];
+  for (let i = 0; i < merged.length; i++) {
+    const sa = (merged[i][0] + 7) & ~7;
+    const ea = merged[i][1] & ~7;
+    if (ea - sa >= 64) freePools.push([sa, ea]);
+  }
+
+  blobs.sort((a, b) => b.data.length - a.data.length);
+  const allItems = [
+    { name: "dram_exe", data: exe.data },
+    { name: "dram_dat", data: dramDat },
+    ...blobs
+  ];
+
+  const placed = new Map();
+  for (let i = 0; i < allItems.length; i++) {
+    const item = allItems[i];
+    const need = (item.data.length + 7) & ~7;
+    let chosen = -1;
+    let chosenAvail = 0;
+    for (let idx = 0; idx < freePools.length; idx++) {
+      const avail = freePools[idx][1] - freePools[idx][0];
+      if (avail >= need && (chosen === -1 || avail < chosenAvail)) {
+        chosen = idx;
+        chosenAvail = avail;
+      }
+    }
+    if (chosen === -1) throw new Error("4 MiB bin-pack failed for " + item.name);
+    const off = freePools[chosen][0];
+    freePools[chosen][0] += need;
+    placed.set(item.name, [off, item.data.length]);
+    if (item.name !== "dram_dat") {
+      rom.set(item.data, off);
+      if (need > item.data.length) rom.fill(0, off + item.data.length, off + need);
+    }
+  }
+
+  for (let rid = 0; rid < 67; rid++) {
+    if (rncSet.has(rid)) {
+      const p = placed.get("res_" + rid);
+      writeU32BE(dramDat, resTblOff + rid * 8, (0x00800000 + p[0]) >>> 0);
+      writeU32BE(dramDat, resTblOff + rid * 8 + 4, p[1] >>> 0);
+    } else {
+      const rawPtr = readU32BE(dramDat, resTblOff + rid * 8);
+      writeU32BE(dramDat, resTblOff + rid * 8, (rawPtr + RES_TABLE_RELOC_BIAS) >>> 0);
+    }
+  }
+
+  const dp = placed.get("dram_dat");
+  rom.set(dramDat, dp[0]);
+  return rom;
+}
+
+function applyBps(source, patch) {
+  if (patch.length < 16 || patch[0] !== 0x42 || patch[1] !== 0x50 || patch[2] !== 0x53 || patch[3] !== 0x31) {
+    throw new Error("Invalid BPS1 header");
+  }
+  const dv = new DataView(patch.buffer, patch.byteOffset, patch.byteLength);
+  const srcCrc = dv.getUint32(patch.length - 12, true);
+  const tgtCrc = dv.getUint32(patch.length - 8, true);
+  const patCrc = dv.getUint32(patch.length - 4, true);
+  if (crc32(patch.subarray(0, patch.length - 4)) !== patCrc) throw new Error("Patch CRC32 mismatch");
+  if (crc32(source) !== srcCrc) throw new Error("Source CRC32 mismatch");
+
+  let pos = 4;
+  function readVarint() {
+    let val = 0, shift = 1;
+    while (true) {
+      const b = patch[pos++];
+      val += (b & 0x7F) * shift;
+      if (b & 0x80) break;
+      shift *= 128;
+      val += shift;
+    }
+    return val;
+  }
+
+  const srcSize = readVarint();
+  const tgtSize = readVarint();
+  const metaSize = readVarint();
+  pos += metaSize;
+  if (source.length !== srcSize) throw new Error("Source size mismatch");
+
+  const target = new Uint8Array(tgtSize);
+  let outPos = 0, srcRel = 0, tgtRel = 0;
+  const end = patch.length - 12;
+
+  while (pos < end) {
+    const cmd = readVarint();
+    const action = cmd & 3;
+    const len = Math.floor(cmd / 4) + 1;
+    if (action === 0) {
+      target.set(source.subarray(outPos, outPos + len), outPos);
+      outPos += len;
+    } else if (action === 1) {
+      target.set(patch.subarray(pos, pos + len), outPos);
+      pos += len;
+      outPos += len;
+    } else if (action === 2) {
+      const d = readVarint();
+      srcRel += (d & 1) ? -Math.floor(d / 2) : Math.floor(d / 2);
+      target.set(source.subarray(srcRel, srcRel + len), outPos);
+      srcRel += len;
+      outPos += len;
+    } else {
+      const d = readVarint();
+      tgtRel += (d & 1) ? -Math.floor(d / 2) : Math.floor(d / 2);
+      for (let i = 0; i < len; i++) target[outPos++] = target[tgtRel++];
+    }
+  }
+
+  if (crc32(target) !== tgtCrc) throw new Error("Output ROM CRC32 mismatch");
+  return target;
+}
+
+function swap16(bytes) {
+  const out = new Uint8Array(bytes.length);
+  for (let i = 0; i + 1 < bytes.length; i += 2) {
+    out[i] = bytes[i + 1];
+    out[i + 1] = bytes[i];
+  }
+  return out;
+}
+
+function normalizeRetailRom(raw, expectedSize, expectedCrc) {
+  if (raw.length === expectedSize) {
+    if (crc32(raw) === expectedCrc) return { bytes: raw, kind: "exact", stripped: 0 };
+    const sw = swap16(raw);
+    if (crc32(sw) === expectedCrc) return { bytes: sw, kind: "swap", stripped: 0 };
+  }
+  for (const hdr of [512, 8192]) {
+    if (raw.length === expectedSize + hdr) {
+      const cut = raw.subarray(hdr);
+      if (crc32(cut) === expectedCrc) return { bytes: cut, kind: "hdr", stripped: hdr };
+      const sw = swap16(cut);
+      if (crc32(sw) === expectedCrc) return { bytes: sw, kind: "hdrSwap", stripped: hdr };
+    }
+  }
+  return null;
+}
+/* TP_ENGINE_END */
+
+function decodeB64(str) {
+  const bin = atob(str);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function sha256Hex(bytes) {
+  if (!crypto || !crypto.subtle) return "(WebCrypto unavailable on non-secure context)";
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function fmtHex32(n) {
+  return "0x" + (n >>> 0).toString(16).toUpperCase().padStart(8, "0");
+}
+
+let currentLang = (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
+let currentEd = "v2";
+let verifiedRom = null;
+let verifiedMeta = null;
+
+const el = (id) => document.getElementById(id);
+
+function renderList(container, lines) {
+  const ul = document.createElement("ul");
+  for (const line of lines) {
+    const li = document.createElement("li");
+    li.textContent = line;
+    ul.appendChild(li);
+  }
+  container.replaceChildren(ul);
+}
+
+function renderCards(cards) {
+  const frag = document.createDocumentFragment();
+  for (const card of cards) {
+    const art = document.createElement("article");
+    art.className = "card";
+    const h3 = document.createElement("h3");
+    h3.textContent = card.title;
+    const ul = document.createElement("ul");
+    for (const item of card.items) {
+      const li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    }
+    art.append(h3, ul);
+    frag.appendChild(art);
+  }
+  el("highlightsGrid").replaceChildren(frag);
+}
+
+function renderComparison(c) {
+  const table = el("cmpTable");
+  const thead = document.createElement("thead");
+  const trH = document.createElement("tr");
+  for (const h of c.cmpHeaders) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = h;
+    trH.appendChild(th);
+  }
+  thead.appendChild(trH);
+  const tbody = document.createElement("tbody");
+  for (const row of c.cmpRows) {
+    const tr = document.createElement("tr");
+    row.forEach((cell, idx) => {
+      const td = document.createElement(idx === 0 ? "th" : "td");
+      if (idx === 0) td.scope = "row";
+      td.textContent = cell;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  }
+  table.replaceChildren(thead, tbody);
+}
+
+function renderHashTable(c) {
+  const ed = META.editions[currentEd];
+  const payloadDesc = ed.bpsFile
+    ? ed.bpsFile + " (" + ed.bpsSize.toLocaleString() + " B, CRC32 " + ed.bpsCrc + ")"
+    : "Clean-Room JS RNC1 + " + ed.bpsSize.toLocaleString() + " B BPS1 overlay (CRC32 " + ed.bpsCrc + ")";
+  const rows = [
+    ["Theme Park (World).j64 (" + META.inSize.toLocaleString() + " B, CRC32 " + META.inCrc + ")"],
+    [META.inSha256],
+    [payloadDesc],
+    [ed.bpsSha256],
+    [ed.outName + " (" + ed.outSize.toLocaleString() + " B, CRC32 " + ed.outCrc + ")"],
+    [ed.outSha256]
+  ];
+  const tbody = el("hashTableBody");
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < c.hashLabels.length; i++) {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = c.hashLabels[i];
+    const td = document.createElement("td");
+    td.textContent = rows[i][0];
+    tr.append(th, td);
+    frag.appendChild(tr);
+  }
+  tbody.replaceChildren(frag);
+}
+
+function setStatus(text, kind) {
+  const box = el("statusBox");
+  box.textContent = text;
+  box.className = "status-box" + (kind === "ok" ? " status-ok" : kind === "err" ? " status-err" : "");
+}
+
+function renderCopy() {
+  const c = COPY[currentLang];
+  const ed = META.editions[currentEd];
+  document.documentElement.lang = currentLang;
+  document.title = c.docTitle;
+  el("btnEn").setAttribute("aria-pressed", String(currentLang === "en"));
+  el("btnEs").setAttribute("aria-pressed", String(currentLang === "es"));
+
+  el("skipLink").textContent = c.skipLink;
+  el("topMeta").textContent = c.topMeta;
+  el("heroEyebrow").textContent = c.heroEyebrow;
+  el("main-content").textContent = c.heroTitle;
+  el("heroLead").textContent = c.heroLead;
+
+  const chipsFrag = document.createDocumentFragment();
+  for (const ch of c.chips) {
+    const li = document.createElement("li");
+    li.textContent = ch;
+    chipsFrag.appendChild(li);
+  }
+  el("heroChips").replaceChildren(chipsFrag);
+
+  el("editionTitle").textContent = c.editionTitle;
+  el("editionLegend").textContent = c.editionLegend;
+  el("edV2Name").textContent = c.edV2Name;
+  el("edV2Badge").textContent = c.edV2Badge;
+  el("edV2Desc").textContent = c.edV2Desc;
+  el("edV1Name").textContent = c.edV1Name;
+  el("edV1Badge").textContent = c.edV1Badge;
+  el("edV1Desc").textContent = c.edV1Desc;
+
+  el("stepTitle").textContent = c.stepTitle;
+  el("dropTitle").textContent = c.dropTitle;
+  el("dropHint").textContent = c.dropHint;
+
+  el("applyBtn").textContent = c.applyPrefix + ed.outName;
+  const bpsLink = el("bpsDownload");
+  if (ed.bpsFile) {
+    bpsLink.hidden = false;
+    bpsLink.href = ed.bpsFile;
+    bpsLink.download = ed.bpsFile;
+    bpsLink.textContent = c.bpsLabel.replace("%KB%", (ed.bpsSize / 1024).toFixed(1));
+  } else {
+    bpsLink.hidden = true;
+  }
+
+  el("highlightsTitle").textContent = currentEd === "v2" ? c.highlightsTitleV2 : c.highlightsTitleV1;
+  renderCards(currentEd === "v2" ? c.cardsV2 : c.cardsV1);
+
+  el("infoTitle").textContent = c.infoTitle;
+  el("ctrlSummary").textContent = c.ctrlSummary;
+  renderList(el("ctrlBody"), c.ctrlLines);
+  el("cmpSummary").textContent = c.cmpSummary;
+  renderComparison(c);
+  el("techSummary").textContent = c.techSummary;
+  renderList(el("techBody"), c.techLines);
+  el("compatSummary").textContent = c.compatSummary;
+  renderList(el("compatBody"), c.compatLines);
+  el("hashSummary").textContent = c.hashSummary;
+  el("hashCaption").textContent = c.hashCaption;
+  renderHashTable(c);
+  el("legalNote").textContent = c.legal;
+  el("footRight").textContent = c.footRight;
+
+  if (verifiedRom && verifiedMeta) {
+    const note = verifiedMeta.kind === "exact" ? c.normExact
+      : verifiedMeta.kind === "swap" ? c.normSwap
+      : verifiedMeta.kind === "hdr" ? c.normHdr.replace("%N%", String(verifiedMeta.stripped))
+      : c.normHdrSwap.replace("%N%", String(verifiedMeta.stripped));
+    setStatus(
+      c.romOk
+        .replace("%NAME%", verifiedMeta.name)
+        .replace("%SIZE%", verifiedRom.length.toLocaleString())
+        .replace("%NOTE%", note)
+        .replace("%CRC%", META.inCrc)
+        .replace("%SHA%", verifiedMeta.sha),
+      "ok"
+    );
+  } else {
+    setStatus(c.statusWait, "");
+  }
+}
+
+async function handleFile(file) {
+  const c = COPY[currentLang];
+  verifiedRom = null;
+  verifiedMeta = null;
+  el("applyBtn").disabled = true;
+  if (!file) return;
+  const raw = new Uint8Array(await file.arrayBuffer());
+  const norm = normalizeRetailRom(raw, META.inSize, META.inCrcNum);
+  if (!norm) {
+    setStatus(
+      c.romBad
+        .replace("%NAME%", file.name)
+        .replace("%SIZE%", raw.length.toLocaleString())
+        .replace("%CRC%", fmtHex32(crc32(raw))),
+      "err"
+    );
+    return;
+  }
+  const sha = await sha256Hex(norm.bytes);
+  verifiedRom = norm.bytes;
+  verifiedMeta = { name: file.name, kind: norm.kind, stripped: norm.stripped, sha };
+  el("applyBtn").disabled = false;
+  renderCopy();
+}
+
+el("btnEn").addEventListener("click", () => { currentLang = "en"; renderCopy(); });
+el("btnEs").addEventListener("click", () => { currentLang = "es"; renderCopy(); });
+for (const r of document.querySelectorAll('input[name="edition"]')) {
+  r.addEventListener("change", () => {
+    currentEd = r.value;
+    renderCopy();
+  });
+}
+
+el("romInput").addEventListener("change", (e) => {
+  if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+});
+
+const dz = el("dropzone");
+for (const ev of ["dragenter", "dragover"]) {
+  dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+}
+for (const ev of ["dragleave", "drop"]) {
+  dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("dragover"); });
+}
+dz.addEventListener("drop", (e) => {
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+    handleFile(e.dataTransfer.files[0]);
+  }
+});
+
+el("applyBtn").addEventListener("click", async () => {
+  if (!verifiedRom) return;
+  const c = COPY[currentLang];
+  const ed = META.editions[currentEd];
+  el("applyBtn").disabled = true;
+  setStatus(c.patching.replace("%OUT%", ed.outName), "");
+  await new Promise((r) => setTimeout(r, 20));
+  try {
+    const patchBytes = decodeB64(PATCHES_B64[currentEd]);
+    const baseBytes = currentEd === "v2" ? prepare4mbUnpackedRom(verifiedRom) : verifiedRom;
+    const outBytes = applyBps(baseBytes, patchBytes);
+    const outCrc = fmtHex32(crc32(outBytes));
+    const outSha = await sha256Hex(outBytes);
+    if (outCrc !== ed.outCrc || (outSha.length === 64 && outSha !== ed.outSha256)) {
+      throw new Error("Checksum verification mismatch (" + outCrc + ")");
+    }
+    const blob = new Blob([outBytes], { type: "application/octet-stream" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = ed.outName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    setStatus(
+      c.patchOk
+        .replace("%OUT%", ed.outName)
+        .replace("%VER%", ed.version)
+        .replace("%SIZE%", outBytes.length.toLocaleString())
+        .replace("%CRC%", outCrc)
+        .replace("%SHA%", outSha),
+      "ok"
+    );
+  } catch (err) {
+    setStatus(c.patchErr.replace("%MSG%", err && err.message ? err.message : String(err)), "err");
+  } finally {
+    el("applyBtn").disabled = false;
+  }
+});
+
+renderCopy();
+</script>
+</body>
+</html>
